@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Day 8</title>
+</head>
+
+<body>
+    <!-- task 1 -->
+    <h1>Click the button to change background color</h1>
+    <button onclick="changeBackground()">Change Color</button>
+
+    <!-- task 2 -->
+    <h1>Change the text of a paragraph using a button.</h1>
+    <p id="mypara">Welcome</p>
+    <button onclick="changeText()">Change Text</button>
+
+    <!-- task 3 -->
+    <h1>Hide and show an element using a toggle button</h1>
+    <div id="togglebox">Welcome All</div>
+    <button onclick="togglebox()">Toggle Box</button>
+
+    <!-- task 4 -->
+    <h1>Create a new list item dynamically.</h1>
+    <ul id="mylist">
+        <li>Item 1</li>
+    </ul>
+    <button onclick="additem()">Add Item</button>
+
+    <!-- task 5 -->
+    <h1>Remove a specific item from a list.</h1>
+    <button onclick="removeitem()">Remove Item</button>
+
+    <!-- task 6 -->
+    <h1>Change the font size of a paragraph when a button is clicked.</h1>
+    <p id="para">Fontsize is changed</p>
+    <button onclick="changeStyle()">Change Font</button>
+
+    <!-- task 7 -->
+    <h2>Change the text color of all paragraphs using querySelectorAll().</h2>
+    <p class="paraa">First paragraph</p>
+    <p class="paraa">Second paragraph</p>
+    <p class="paraa">Third paragraph</p>
+    <button onclick="changeColor()">Change Text Color</button>
+
+    <!-- task 8 -->
+    <h2>Add a border to an image when hovered. </h2>
+    <img id="myimage" src="j1.png" alt="image">
+
+    <!-- task 9 -->
+    <h2>Display an alert message when a button is clicked. </h2>
+    <button onclick="showAlert()">Click Me</button>
+
+    <!-- task 10 -->
+    <h2>Toggle between two different text contents.</h2>
+    <p id="text">Hello!</p>
+    <button onclick="toggleText()">Toggle Text</button>
+
+    <script>
+        // task 1
+        function changeBackground() {
+            document.body.style.backgroundColor = "lightblue";
+        }
+        // task 2
+        function changeText() {
+            document.getElementById("mypara").textContent = "Text Changed";
+
+        }
+        //    task 3
+        function togglebox() {
+            let box = document.getElementById("togglebox");
+            if (box.style.display === "none") {
+                box.style.display = "block";
+            } else {
+                box.style.display = "none";
+            }
+        }
+        //  task 4
+        function additem() {
+            let newitem = document.createElement("li");
+            newitem.textContent = "Item 2";
+            document.getElementById("mylist").appendChild(newitem);
+        }
+        //  task 5
+        function removeitem() {
+            let list = document.getElementById("mylist");
+            if (list.lastElementChild) {
+                list.lastElementChild.remove();
+            }
+
+        }
+        //    task 6
+        function changeStyle() {
+            let p = document.getElementById("para");
+            p.style.fontSize = "20px";
+        }
+
+        //  task 7
+        function changeColor() {
+            let paragraph = document.querySelectorAll(".paraa");
+            paragraph.forEach(function (p) {
+                p.style.color = "green";
+                p.style.fontSize = "23px"
+            });
+        }
+
+        //    task 8
+        const img = document.getElementById("myimage");
+        img.addEventListener("mouseover", function () {
+            img.style.border = "5px solid gray";
+        });
+
+        //   task 9
+        function showAlert() {
+            alert("Hello! This is your alert message.");
+        }
+
+        //   task 10
+        function toggleText() {
+            let para = document.getElementById("text");
+
+            if (para.innerHTML === "Hello!") {
+                para.innerHTML = "Welcome!";
+            } else {
+                para.innerHTML = "Hello!";
+            }
+        }
+    </script>
+    <hr>
+    <hr>
+    <h2 style="color: red;">Local and Session storage task</h2>
+
+    <!-- task 11 -->
+    <h2>Get username using local storage</h2>
+    <script>
+        localStorage.setItem("username", "Ridwin");
+        localStorage.setItem("age", "10")
+        let user1 = localStorage.getItem("username");
+        console.log(user1);
+        document.write("username " + user1);
+    </script>
+    <hr>
+    <!-- task 12 -->
+    <h2>Save and load dark/light mode settings using LocalStorage. </h2>
+    <button id="togglebtn">Toggle Theme</button>
+    <script>
+        let body = document.body;
+        let btn = document.getElementById("togglebtn");
+        let savedtheme = localStorage.getItem('theme');
+        if (savedtheme) {
+            body.className = 'savedtheme';
+        } else {
+            body.className = 'light';
+        }
+        btn.addEventListener('click', function () {
+            if (body.className === 'light') {
+                body.className = 'dark';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.className = 'light';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+    <hr>
+    <!-- task 13 -->
+    <h1>Products</h1>
+    <button onclick="addToCart('Apple')">Add Apple</button>
+    <button onclick="addToCart('Banana')">Add Banana</button>
+    <button onclick="addToCart('Grapes')">Add Grapes</button>
+
+    <h2>Your Cart</h2>
+    <ul id="cartItems"></ul>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", loadCart);
+
+        function addToCart(item) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push(item);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            loadCart();
+        }
+
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let list = document.getElementById("cartItems");
+            list.innerHTML = "";
+            cart.forEach(item => {
+                let li = document.createElement("li");
+                li.textContent = item;
+                list.appendChild(li);
+            });
+        }
+    </script>
+    <hr>
+    <!-- task 14 -->
+    <h3>Store and retrieve session-based login status using SessionStorage.</h3>
+    <h1>Login Demo</h1>
+
+    <input type="text" id="username" placeholder="Enter username">
+    <button onclick="login()">Login</button>
+    <button onclick="logout()">Logout</button>
+
+    <h2 id="status"></h2>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", checkLogin);
+
+        function login() {
+            let user = document.getElementById("username").value;
+            if (user) {
+                sessionStorage.setItem("user", user);
+                checkLogin();
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem("user");
+            checkLogin();
+        }
+        function checkLogin() {
+            let user = sessionStorage.getItem("user");
+            let status = document.getElementById("status");
+            if (user) {
+                status.textContent = "Logged in as: " + user;
+            } else {
+                status.textContent = "Not logged in";
+            }
+        }
+    </script>
+    <hr>
+
+    <!-- task 15 -->
+    <h2>Save form input values temporarily in SessionStorage and restore on page reload.</h2>
+    <h1>Form with SessionStorage</h1>
+
+    <form id="userForm">
+        <label>
+            Name:
+            <input type="text" id="name">
+        </label><br><br>
+        <label>
+            Email:
+            <input type="email" id="email">
+        </label><br><br>
+        <label>
+            Message:
+            <textarea id="message"></textarea>
+        </label>
+    </form>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("name").value = sessionStorage.getItem("name") || "";
+            document.getElementById("email").value = sessionStorage.getItem("email") || "";
+            document.getElementById("message").value = sessionStorage.getItem("message") || "";
+        });
+
+        document.getElementById("name").addEventListener("input", e => {
+            sessionStorage.setItem("name", e.target.value);
+        });
+
+        document.getElementById("email").addEventListener("input", e => {
+            sessionStorage.setItem("email", e.target.value);
+        });
+
+        document.getElementById("message").addEventListener("input", e => {
+            sessionStorage.setItem("message", e.target.value);
+        });
+    </script>
+    <hr>
+
+    <!-- task 16 -->
+    <h2> Store last visited page in LocalStorage and display it on the next visit.</h2>
+    <h1>Welcome!</h1>
+    <p id="lastPage"></p>
+
+    <nav>
+        <a href="home.html" onclick="savePage('Home')">Home</a> |
+        <a href="about.html" onclick="savePage('About')">About</a> |
+        <a href="contact.html" onclick="savePage('Contact')">Contact</a>
+    </nav>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let last = localStorage.getItem("lastPage");
+            if (last) {
+                document.getElementById("lastPage").textContent =
+                    "Last visited page: " + last;
+            } else {
+                document.getElementById("lastPage").textContent =
+                    "This is your first visit!";
+            }
+        });
+
+        function savePage(pageName) {
+            localStorage.setItem("lastPage", pageName);
+        }
+    </script>
+    <br>
+    <hr>
+
+    <!-- task 17 -->
+    <h2>Implement a simple click counter using LocalStorage. </h2>
+    <h1>Click Counter</h1>
+    <p>You clicked <span id="count">0</span> times.</p>
+    <button onclick="increment()">Click Me</button>
+    <button onclick="reset()">Reset</button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let savedCount = localStorage.getItem("clickCount") || 0;
+            document.getElementById("count").textContent = savedCount;
+        });
+
+        function increment() {
+            let count = parseInt(localStorage.getItem("clickCount")) || 0;
+            count++;
+            localStorage.setItem("clickCount", count);
+            document.getElementById("count").textContent = count;
+        }
+
+        function reset() {
+            localStorage.setItem("clickCount", 0);
+            document.getElementById("count").textContent = 0;
+        }
+    </script>
+    <hr>
+
+    <!-- task 18 -->
+    <h2>Save and retrieve a to-do list using LocalStorage with JSON. </h2>
+    <h1>To-Do List</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+            displayTasks(tasks);
+        });
+
+        function addTask() {
+            let task = document.getElementById("taskInput").value;
+            if (task) {
+                let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+                tasks.push(task);
+                localStorage.setItem("tasks", JSON.stringify(tasks));
+                document.getElementById("taskInput").value = "";
+                displayTasks(tasks);
+            }
+        }
+
+        function displayTasks(tasks) {
+            let list = document.getElementById("taskList");
+            list.innerHTML = "";
+            tasks.forEach(t => {
+                let li = document.createElement("li");
+                li.textContent = t;
+                list.appendChild(li);
+            });
+        }
+    </script>
+<hr>
+    <!-- task 19 -->
+    <h2>Convert a JavaScript object to a JSON string using JSON.stringify() and store it.</h2>
+    <script>
+        const user = {
+            name: "Jayanthi",
+            role: "Web Developer",
+            skills: ["HTML", "CSS", "JavaScript"]
+        };
+
+        const jsonString = JSON.stringify(user);
+
+        console.log(jsonString);
+        document.write(jsonString);
+    </script>
+    <hr>
+
+    <!-- task 20 -->
+    <h2>Convert a JSON string back to a JavaScript object using JSON.parse() and use it.</h2>
+    <script>
+        const jsonString1 = '{"name":"Jayanthi","role":"Web Developer","skills":["HTML","CSS","JavaScript"]}';
+
+        const userObject = JSON.parse(jsonString1);
+
+        console.log(userObject.name);
+        document.write(userObject.name,"<br>");
+        console.log(userObject.role);
+         document.write(userObject.role,"<br>");
+        console.log(userObject.skills[1]);
+         document.write(userObject.skills[1]);
+
+    </script>
+<br><hr><hr>
+</body>
+
+</html>
